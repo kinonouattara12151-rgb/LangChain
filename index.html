@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering LangChain 2026 | Guide Complet</title>
+    <style>
+        :root {
+            --primary: #1c7ed6;
+            --secondary: #1098ad;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --accent: #fcc419;
+            --code-bg: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 1rem;
+        }
+
+        .card {
+            border: 1px solid #dee2e6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        code {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 5px;
+            border: 1px solid var(--primary);
+        }
+
+        .important {
+            border-left: 5px solid var(--accent);
+            background: #fff9db;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🦜🔗 LangChain : Le Guide Ultime</h1>
+    <p>Framework d'orchestration pour le développement d'applications LLM professionnelles</p>
+</header>
+
+<nav>
+    <a href="#intro">Introduction</a>
+    <a href="#components">Composants de base</a>
+    <a href="#rag">RAG & Données</a>
+    <a href="#chains">Chaines vs Agents</a>
+    <a href="#ecosystem">Écosystème</a>
+    <a href="#best-practices">Bonnes Pratiques</a>
+</nav>
+
+<div class="container">
+    
+    <section id="intro">
+        <h2>01. Qu'est-ce que LangChain ?</h2>
+        <p>LangChain est un framework conçu pour aider les développeurs à créer des applications qui utilisent des modèles de langage de manière dynamique. Il ne se contente pas d'envoyer des prompts, il permet à l'IA d'interagir avec son environnement.</p>
+        <div class="important">
+            <strong>Pourquoi LangChain ?</strong> Sans lui, vous devez gérer manuellement l'historique des conversations, le formatage des données, les appels API et la logique de décision. LangChain standardise tout cela via le <strong>LCEL</strong> (LangChain Expression Language).
+        </div>
+    </section>
+
+    <section id="components">
+        <h2>02. Les Composants Fondamentaux</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Model I/O</h3>
+                <p>Gère l'interface avec les LLM. Comprend :</p>
+                <ul>
+                    <li><strong>Prompts Templates :</strong> Pour réutiliser des structures de messages.</li>
+                    <li><strong>Chat Models :</strong> L'interface vers GPT, Claude, Gemini.</li>
+                    <li><strong>Output Parsers :</strong> Pour transformer le texte brut de l'IA en JSON ou objets exploitables.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Mémoire</h3>
+                <p>Permet à l'IA de se souvenir des échanges passés.</p>
+                <ul>
+                    <li><code>ChatMessageHistory</code> : Stockage brut.</li>
+                    <li><code>ConversationSummaryMemory</code> : Résume les messages pour économiser des tokens.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="rag">
+        <h2>03. Retrieval Augmented Generation (RAG)</h2>
+        <p>C'est la méthode pour connecter l'IA à vos documents privés sans réentraîner le modèle.</p>
+        
+        
+
+        <h3>Le Pipeline RAG :</h3>
+        <ol>
+            <li><strong>Document Loaders :</strong> Import de PDF, HTML, CSV, Notion.</li>
+            <li><strong>Text Splitters :</strong> Découpage des documents en petits "chunks" digestes.</li>
+            <li><strong>Embeddings :</strong> Conversion du texte en vecteurs mathématiques.</li>
+            <li><strong>Vector Stores :</strong> Stockage dans des bases de données spécialisées (Pinecone, Chroma, Milvus).</li>
+            <li><strong>Retriever :</strong> Algorithme qui cherche les morceaux de texte les plus pertinents par rapport à une question.</li>
+        </ol>
+    </section>
+
+    <section id="chains">
+        <h2>04. Chaînes vs Agents (LangGraph)</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Chaines (Séquentielles)</h3>
+                <p>Une suite d'étapes prédéfinies. A → B → C.</p>
+                <code>chain = prompt | model | parser</code>
+                <p>Idéal pour des tâches prévisibles.</p>
+            </div>
+            <div class="card">
+                <h3>Agents (Autonomes)</h3>
+                <p>Le LLM décide lui-même quelles étapes suivre. Il utilise des <strong>Tools</strong>.</p>
+                <p><em>Exemple :</em> "Regarde la météo puis suggère une tenue." L'IA appelle l'outil météo d'abord.</p>
+            </div>
+        </div>
+        <h3>Exemple de code (LCEL) :</h3>
+        <pre>
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+
+model = ChatOpenAI(model="gpt-4")
+template = ChatPromptTemplate.from_template("Explique moi {sujet} en 2 phrases.")
+
+# Voici une chaine simple utilisant le Pipe operator |
+chain = template | model
+
+response = chain.invoke({"sujet": "l'informatique quantique"})
+print(response.content)
+        </pre>
+    </section>
+
+    <section id="ecosystem">
+        <h2>05. L'Écosystème Avancé</h2>
+        <div class="card">
+            <span class="tag">LangGraph</span>
+            <p>Pour créer des agents avec des boucles de rétroaction. Contrairement aux chaînes simples, LangGraph permet à l'IA de revenir en arrière si elle fait une erreur.</p>
+        </div>
+        <div class="card" style="margin-top: 10px;">
+            <span class="tag">LangSmith</span>
+            <p>La plateforme de monitoring. Elle permet de tracer chaque étape d'une exécution, de voir le coût en tokens et de débugger les hallucinations.</p>
+        </div>
+    </section>
+
+    <section id="best-practices">
+        <h2>06. Bonnes Pratiques en 2026</h2>
+        <ul>
+            <li><strong>Streaming :</strong> Utilisez toujours le streaming pour une meilleure expérience utilisateur (affichage du texte mot par mot).</li>
+            <li><strong>Évaluation :</strong> Ne déployez jamais sans tests LangSmith pour mesurer la précision des réponses.</li>
+            <li><strong>Sécurité :</strong> Utilisez des outils de "Prompt Injection Guardrails" pour éviter que les utilisateurs ne détournent votre IA.</li>
+            <li><strong>Petits Chunks :</strong> En RAG, préférez de nombreux petits morceaux de texte à quelques gros paragraphes.</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 - Guide Éducatif LangChain - Conçu pour les développeurs modernes.</p>
+</footer>
+
+</body>
+</html>
